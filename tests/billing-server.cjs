@@ -11,7 +11,7 @@ const sales = [];
 if (process.argv.includes('--dashboard-finance')) {
     dashboard.data.events = require('./dashboard-finance-fixture.cjs').currentFinanceEvents();
 }
-const files = new Set(['index.html', 'style.css', 'app.js', 'document-pricing.js', 'sales-billing.js', 'manifest.json', 'tests/mock-client.js']);
+const files = new Set(['index.html', 'style.css', 'app.js', 'muhurtham-calendar.js', 'document-pricing.js', 'sales-billing.js', 'manifest.json', 'tests/mock-client.js']);
 http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost:3100');
     if (url.pathname === '/test-db' && req.method === 'POST') {

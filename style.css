@@ -3526,3 +3526,37 @@ tr.row-highlight-week td:first-child {
         padding: 12px;
     }
 }
+
+/* Muhurtham Calendar - follows the printed Tamil calendar: navy header band,
+   red Sundays, circled valarpirai muhurtham dates. */
+.muhurtham-calendar { max-width: 900px; margin: 0 auto; background: var(--white); border-radius: 12px; padding: 10px; }
+.cal-header { display: flex; gap: 8px; align-items: center; background: #2b2a80; border-radius: 8px; padding: 8px; }
+.cal-month { flex: 1; min-width: 0; background: transparent; color: var(--white); border: 0; font: bold 1.4rem inherit; text-align: center; text-align-last: center; }
+.cal-month option { color: var(--text-dark); }
+.cal-nav { width: 44px; height: 44px; border: 0; border-radius: 8px; background: var(--white); color: #2b2a80; cursor: pointer; }
+.cal-nav:disabled { opacity: 0.35; cursor: default; }
+.cal-summary { text-align: center; margin: 10px 0; color: var(--text-dark); }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid #c0392b; border-left: 1px solid #c0392b; }
+.cal-grid > * { border: 0; border-right: 1px solid #c0392b; border-bottom: 1px solid #c0392b; }
+.cal-weekday { display: flex; flex-direction: column; align-items: center; padding: 4px 0; font-weight: bold; color: #2b2a80; overflow: hidden; }
+.cal-weekday small { font-size: 0.6rem; }
+.cal-day { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 76px; padding: 12px 2px 4px; background: var(--white); color: #2b2a80; font-family: inherit; cursor: pointer; }
+.cal-number { display: inline-flex; align-items: center; justify-content: center; width: 2.1em; height: 2.1em; max-width: 100%; border-radius: 50%; font: bold 1.2rem Arial, sans-serif; }
+.cal-sunday, .cal-day.cal-sunday { color: #d62828; }
+.cal-day.cal-muhurtham { background: #fff2a3; }
+.cal-valarpirai .cal-number { background: #2b2a80; color: var(--white); }
+.cal-day.cal-selected { outline: 3px solid var(--primary-lavender); outline-offset: -3px; }
+.cal-tamil { font-size: 0.65rem; color: #a0522d; white-space: nowrap; }
+.cal-kari { position: absolute; top: 2px; left: 3px; font-size: 0.6rem; color: var(--text-muted); }
+.cal-counts { display: flex; gap: 3px; min-height: 16px; }
+.cal-booked, .cal-enquiry { display: inline-block; min-width: 16px; border-radius: 8px; padding: 0 4px; font-size: 0.68rem; line-height: 16px; text-align: center; color: var(--white); }
+.cal-booked { background: #147d3f; }
+.cal-enquiry { background: #b35c00; }
+.cal-legend { margin: 8px 0; font-size: 0.8rem; color: var(--text-muted); }
+.cal-box { border: 1px solid #c0392b; border-radius: 8px; padding: 10px; margin-top: 10px; text-align: center; }
+.cal-box h4 { color: #c0392b; margin-bottom: 6px; }
+.cal-box ul { list-style: none; text-align: left; }
+.cal-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.cal-chip { width: 30px; height: 30px; line-height: 30px; border-radius: 50%; }
+.cal-chip-valarpirai { background: #2b2a80; color: var(--white); }
+.lead-bowl-month-filter { margin-bottom: 20px; }
