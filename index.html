@@ -15,7 +15,7 @@
     <link rel="icon" href="icons/favicon.png" type="image/png">
     <link rel="apple-touch-icon" href="icons/icon-180.png">
 
-    <link rel="stylesheet" href="style.css?v=56">
+    <link rel="stylesheet" href="style.css?v=57">
     <!-- FontAwesome for icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- html2canvas for JPEG export/share of quotations & invoices -->
@@ -331,6 +331,9 @@
                 </a>
                 <a href="#event-staff-salary" class="menu-item" onclick="switchTab('event-staff-salary')">
                     <i class="fa-solid fa-people-group"></i> Event Staff & Salary
+                </a>
+                <a href="#muhurtham-calendar" class="menu-item" onclick="switchTab('muhurtham-calendar')">
+                    <i class="fa-solid fa-calendar-days"></i> Muhurtham Calendar
                 </a>
                 <a href="#lead-bowls" class="menu-item" onclick="switchTab('lead-bowls')">
                     <i class="fa-solid fa-bowl-food"></i> Lead Bowls
@@ -1163,11 +1166,16 @@
                 <div id="event-staff-salary-groups" class="event-salary-groups"></div>
             </section>
 
+            <section id="tab-muhurtham-calendar" class="tab-content">
+                <div id="muhurtham-calendar" class="muhurtham-calendar"></div>
+            </section>
+
             <!-- Lead Bowls - one "bowl" per muhurtham (auspicious wedding) date. Booked
                  events (advance paid+) auto-collect into the bowl matching their event
                  date - nothing to do manually beyond booking the event. -->
             <section id="tab-lead-bowls" class="tab-content">
                 <p class="stage-desc">Each bowl represents a muhurtham date. Any event booked (advance paid) for that date lands here automatically. A bowl is marked "Filled" once it has at least 3 leads. Manage the date list in Settings.</p>
+                <select id="lead-bowls-month" class="lead-bowl-month-filter" aria-label="Month" onchange="renderLeadBowls()"></select>
                 <div id="lead-bowls-grid" class="lead-bowls-grid">
                     <!-- Dynamic bowl cards -->
                 </div>
@@ -1352,7 +1360,7 @@
                             <h2><i class="fa-solid fa-bowl-food text-lavender"></i> Muhurtham Dates (Lead Bowls)</h2>
                         </div>
                         <div class="settings-panel-body">
-                            <p>These dates power the "Lead Bowls" page - one bowl per date, auto-filled with any event booked for that date. The starter list below is just an approximate sample; edit it to match your actual panchangam/astrologer calendar.</p>
+                            <p>These dates power the "Lead Bowls" page - one bowl per date, auto-filled with any event booked for that date. The 2027 dates are copied from the printed Tamil calendar; add or remove dates here if your astrologer's list differs.</p>
 
                             <div id="muhurtham-dates-list" class="admin-accounts-list">
                                 <!-- Dynamic date rows -->
@@ -1661,7 +1669,8 @@
 
     <!-- Script Import -->
     <script src="document-pricing.js?v=2"></script>
-    <script src="app.js?v=71"></script>
+    <script src="muhurtham-calendar.js?v=1"></script>
+    <script src="app.js?v=72"></script>
     <script src="sales-billing.js?v=1"></script>
 </body>
 </html>

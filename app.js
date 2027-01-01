@@ -1001,7 +1001,8 @@ function applyLoadedState(stateData) {
     appState.eventStaffAssignments = mergeEventStaffAssignmentLedger(appState.eventStaffAssignments, []);
     if (!appState.adminEmails) appState.adminEmails = [];
     if (!appState.disabledAdminEmails) appState.disabledAdminEmails = [];
-    if (!appState.muhurthamDates) appState.muhurthamDates = getDefaultMuhurthamDates();
+    if (!appState.muhurthamDates) appState.muhurthamDates = [];
+    if (typeof seedMuhurtham2027 === 'function') seedMuhurtham2027(appState);
     if (typeof appState.googleReviewUrl !== 'string' || !appState.googleReviewUrl.trim()) {
         appState.googleReviewUrl = DEFAULT_GOOGLE_REVIEW_URL;
     }
@@ -1199,23 +1200,6 @@ function startStaffAutoSync() {
     dashboardAutoSyncTimer = setInterval(syncStaffPortalChanges, 10000);
 }
 
-// Sample/approximate dates spanning traditional Tamil wedding-season months
-// (Thai, Panguni/Chithirai, Aani, Karthigai) - these are NOT sourced from a
-// real panchangam/astrologer, just illustrative placeholders. Admins should
-// verify and edit this list in Settings against their actual calendar.
-function getDefaultMuhurthamDates() {
-    return [
-        { id: 'mhd_1', date: '2026-01-15', label: 'Thai Month (sample)' },
-        { id: 'mhd_2', date: '2026-01-22', label: 'Thai Month (sample)' },
-        { id: 'mhd_3', date: '2026-02-05', label: 'Thai Month (sample)' },
-        { id: 'mhd_4', date: '2026-04-14', label: 'Panguni Uthiram period (sample)' },
-        { id: 'mhd_5', date: '2026-04-22', label: 'Chithirai Month (sample)' },
-        { id: 'mhd_6', date: '2026-06-18', label: 'Aani Month (sample)' },
-        { id: 'mhd_7', date: '2026-06-25', label: 'Aani Month (sample)' },
-        { id: 'mhd_8', date: '2026-11-19', label: 'Karthigai Month (sample)' }
-    ];
-}
-
 function initDefaultState() {
     appState = {
         events: [],
@@ -1227,7 +1211,7 @@ function initDefaultState() {
         adminEmails: [],
         disabledAdminEmails: [],
         googleReviewUrl: DEFAULT_GOOGLE_REVIEW_URL,
-        muhurthamDates: getDefaultMuhurthamDates(),
+        muhurthamDates: [],
         webhooks: {
             url: '',
             triggers: { inquiry: true, payment: true, attendance: true }
@@ -2758,7 +2742,23 @@ function renderLeadBowls() {
     const grid = document.getElementById('lead-bowls-grid');
     if (!grid) return;
 
-    const bowls = [...(appState.muhurthamDates || [])].sort((a, b) => new Date(a.date) - new Date(b.date));
+    let bowls = [...(appState.muhurthamDates || [])].sort((a, b) => new Date(a.date) - new Date(b.date));
+
+    // One month at a time - a full year is more than a hundred bowls.
+    const monthSelect = document.getElementById('lead-bowls-month');
+    if (monthSelect) {
+        const months = [...new Set(bowls.map(bowl => bowl.date.slice(0, 7)))];
+        const now = new Date();
+        const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+        const selected = months.includes(monthSelect.value)
+            ? monthSelect.value
+            : months.find(value => value >= currentMonth) || months[months.length - 1];
+        monthSelect.innerHTML = months.map(value => {
+            const [year, month] = value.split('-');
+            return `<option value="${value}"${value === selected ? ' selected' : ''}>${new Date(year, month - 1).toLocaleString('en-IN', { month: 'long', year: 'numeric' })}</option>`;
+        }).join('');
+        bowls = bowls.filter(bowl => bowl.date.startsWith(selected));
+    }
 
     if (bowls.length === 0) {
         grid.innerHTML = '<div class="empty-notifications">No muhurtham dates set up yet. Add some in Settings.</div>';
@@ -2882,6 +2882,9 @@ function refreshAllViews() {
     loadWebhookSettingsInForm();
     checkUpcomingEventNotifications();
     refreshActivePipelineStage();
+    if (document.getElementById('tab-muhurtham-calendar')?.classList.contains('active')) {
+        renderMuhurthamCalendar();
+    }
     if (document.getElementById('tab-event-staff-salary')?.classList.contains('active')) {
         renderEventStaffSalary();
     }
@@ -2947,6 +2950,8 @@ function switchTab(tabId) {
         formattedTitle = 'Event Staff & Salary';
     } else if (tabId === 'lead-bowls') {
         formattedTitle = 'Lead Bowls';
+    } else if (tabId === 'muhurtham-calendar') {
+        formattedTitle = 'Muhurtham Calendar';
     } else if (stageTitles[tabId]) {
         formattedTitle = stageTitles[tabId];
     }
@@ -2974,6 +2979,8 @@ function switchTab(tabId) {
         renderEventStaffSalary();
     } else if (tabId === 'lead-bowls') {
         renderLeadBowls();
+    } else if (tabId === 'muhurtham-calendar') {
+        renderMuhurthamCalendar();
     } else if (tabId === 'customers') {
         renderCustomersList();
     } else if (tabId === 'settings') {
